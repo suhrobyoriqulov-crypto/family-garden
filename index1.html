@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Garden — Restoran, Chirchik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15110d;
+    --bg-raised:#1d1811;
+    --card:#221c14;
+    --line:#3a3226;
+    --ink:#f3eee2;
+    --ink-dim:#a89c8a;
+    --teal:#3a9a83;
+    --teal-dim:#2a6f5e;
+    --gold:#c99a4b;
+    --gold-dim:#8a6c37;
+    --danger:#b95c4a;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none !important; transition:none !important;} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Manrope',sans-serif; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',serif;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--teal); color:#0c0a08;}
+
+  /* Ikat zigzag divider — signature motif, echoes the tablecloth in every dish photo */
+  .ikat{
+    height:14px; width:100%;
+    background-image: linear-gradient(135deg, transparent 46%, var(--teal-dim) 46%, var(--teal-dim) 50%, transparent 50%),
+                       linear-gradient(-135deg, transparent 46%, var(--gold-dim) 46%, var(--gold-dim) 50%, transparent 50%);
+    background-size: 28px 14px;
+    opacity:.6;
+  }
+
+  /* HEADER */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(21,17,13,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1180px; margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:20px; letter-spacing:.02em;}
+  .brand svg{flex-shrink:0;}
+  .nav-links{display:flex; gap:32px; list-style:none; margin:0; padding:0;}
+  .nav-links a{text-decoration:none; font-size:14px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; color:var(--ink-dim); transition:color .2s;}
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--teal);}
+  .nav-actions{display:flex; align-items:center; gap:16px;}
+  .call-chip{display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:700; font-size:14px; color:var(--ink); border:1px solid var(--line); padding:9px 16px; border-radius:var(--radius); transition:border-color .2s, color .2s;}
+  .call-chip:hover{border-color:var(--teal); color:var(--teal);}
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer; padding:8px;}
+  .burger span{width:22px; height:2px; background:var(--ink); display:block; transition:transform .25s, opacity .25s;}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  @media (max-width:860px){
+    .nav-links{position:fixed; top:65px; left:0; right:0; background:var(--bg-raised); flex-direction:column; gap:0; border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .3s ease;}
+    .nav-links.open{max-height:400px;}
+    .nav-links li{width:100%;}
+    .nav-links a{display:block; padding:16px 24px; border-top:1px solid var(--line);}
+    .burger{display:flex;}
+    .call-chip span.txt{display:none;}
+  }
+
+  /* HERO */
+  .hero{position:relative; padding:90px 0 70px; overflow:hidden;}
+  .hero::before{
+    content:""; position:absolute; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse 700px 420px at 82% -10%, rgba(58,154,131,.18), transparent 60%),
+      radial-gradient(ellipse 500px 400px at 5% 110%, rgba(201,154,75,.14), transparent 60%);
+  }
+  .hero-inner{position:relative; z-index:1; display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center;}
+  @media (max-width:900px){.hero-inner{grid-template-columns:1fr;} .hero{padding:56px 0 40px;}}
+  .eyebrow{display:flex; align-items:center; gap:10px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:18px;}
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--gold);}
+  .hero h1{font-size:clamp(40px,7vw,74px); line-height:.98; font-weight:600; margin:0 0 22px; letter-spacing:-.01em;}
+  .hero h1 em{font-style:italic; color:var(--teal); font-weight:500;}
+  .hero p.lead{font-size:18px; color:var(--ink-dim); max-width:480px; margin:0 0 34px;}
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:15px 28px; border-radius:var(--radius);
+    font-weight:700; font-size:14px; letter-spacing:.02em; text-decoration:none; cursor:pointer; border:1px solid transparent;
+    transition:transform .2s, background .2s, border-color .2s, color .2s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--teal); color:#0c0a08;}
+  .btn-primary:hover{background:#48b096;}
+  .btn-ghost{border-color:var(--line); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+
+  .hero-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:30px;
+    position:relative;
+  }
+  .hero-card::before{content:"";position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--teal), var(--gold));}
+  .hero-card h3{margin:0 0 18px; font-size:15px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-dim); font-weight:700;}
+  .info-row{display:flex; gap:14px; padding:13px 0; border-top:1px solid var(--line);}
+  .info-row:first-of-type{border-top:none;}
+  .info-row .ic{color:var(--teal); flex-shrink:0; margin-top:2px;}
+  .info-row b{display:block; font-size:15px; font-weight:700;}
+  .info-row span{color:var(--ink-dim); font-size:14px;}
+
+  /* SECTION HEADS */
+  .section{padding:88px 0;}
+  .section.tight{padding:64px 0;}
+  .sec-head{max-width:640px; margin:0 auto 48px;}
+  .sec-head.left{margin:0 0 48px;}
+  .sec-eyebrow{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); font-weight:700; margin-bottom:12px;}
+  .sec-head h2{font-size:clamp(30px,4vw,44px); margin:0 0 14px; font-weight:600;}
+  .sec-head p{color:var(--ink-dim); font-size:16px; margin:0;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .about-visual{
+    aspect-ratio:4/3; border-radius:var(--radius); border:1px solid var(--line);
+    background:var(--bg-raised);
+    display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+  }
+  .about-visual svg{width:60%; height:60%; opacity:.9;}
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px;}
+  .stat{border-top:1px solid var(--line); padding-top:14px;}
+  .stat b{display:block; font-family:'Fraunces',serif; font-size:28px; color:var(--gold);}
+  .stat span{font-size:13px; color:var(--ink-dim);}
+
+  /* MENU */
+  .tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:40px;}
+  .tab{
+    background:none; border:1px solid var(--line); color:var(--ink-dim);
+    padding:11px 20px; border-radius:var(--radius); font-family:'Manrope'; font-weight:700; font-size:13.5px;
+    cursor:pointer; letter-spacing:.02em; transition:all .2s;
+  }
+  .tab:hover{border-color:var(--teal); color:var(--ink);}
+  .tab.active{background:var(--teal); border-color:var(--teal); color:#0c0a08;}
+  .menu-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:700px){.menu-grid{grid-template-columns:1fr;}}
+  .menu-panel{display:none;}
+  .menu-panel.active{display:contents;}
+  .dish{background:var(--card); padding:22px 24px; display:flex; justify-content:space-between; gap:16px;}
+  .dish-name{font-weight:700; font-size:15.5px; margin:0 0 4px;}
+  .dish-desc{color:var(--ink-dim); font-size:13px; margin:0; line-height:1.5;}
+  .dish-price{white-space:nowrap; font-weight:800; color:var(--gold); font-size:14px; text-align:right; flex-shrink:0; align-self:flex-start; font-family:'Fraunces',serif;}
+  .dish-price small{display:block; font-weight:600; color:var(--ink-dim); font-size:11px; font-family:'Manrope';}
+
+  /* GALLERY (illustrative — ikat pattern cards, real photos to be added later) */
+  .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px;}
+  @media (max-width:860px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+  .g-tile{aspect-ratio:1; position:relative; overflow:hidden; background:var(--bg-raised); display:flex; align-items:end; padding:16px;}
+  .g-tile::before{content:""; position:absolute; inset:0;
+    background-image: linear-gradient(135deg, transparent 46%, rgba(58,154,131,.35) 46%, rgba(58,154,131,.35) 50%, transparent 50%),
+                       linear-gradient(-135deg, transparent 46%, rgba(201,154,75,.28) 46%, rgba(201,154,75,.28) 50%, transparent 50%);
+    background-size:34px 34px; transition:transform .5s;}
+  .g-tile:hover::before{transform:scale(1.15) rotate(3deg);}
+  .g-tile span{position:relative; font-weight:700; font-size:14px; z-index:1; text-shadow:0 2px 8px rgba(0,0,0,.6);}
+
+  /* BOOKING */
+  .book-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  @media (max-width:860px){.book-grid{grid-template-columns:1fr;}}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-dim); margin-bottom:8px;}
+  .field input, .field select, .field textarea{
+    width:100%; background:var(--bg-raised); border:1px solid var(--line); color:var(--ink);
+    padding:13px 14px; border-radius:var(--radius); font-family:'Manrope'; font-size:14.5px;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--teal); outline-offset:1px; border-color:var(--teal);}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:480px){.field-row{grid-template-columns:1fr;}}
+  #bookForm .btn-primary{width:100%; justify-content:center; padding:16px;}
+  .success-msg{display:none; background:rgba(58,154,131,.12); border:1px solid var(--teal); padding:18px 20px; border-radius:var(--radius); margin-top:16px; font-size:14px;}
+  .success-msg.show{display:block;}
+  .map-frame{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; height:100%; min-height:340px;}
+  .map-frame iframe{width:100%; height:100%; min-height:340px; border:0; filter:grayscale(.3) invert(.92) contrast(.9);}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line); padding:52px 0 28px; background:var(--bg-raised);}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:36px;}
+  @media (max-width:700px){.foot-grid{grid-template-columns:1fr;}}
+  .foot-col h4{font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-dim); margin:0 0 16px;}
+  .foot-col a, .foot-col p{display:block; text-decoration:none; color:var(--ink); font-size:14.5px; margin-bottom:10px;}
+  .foot-col a:hover{color:var(--teal);}
+  .foot-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--ink-dim); padding-top:24px; border-top:1px solid var(--line);}
+
+  /* mobile call FAB */
+  .fab-call{position:fixed; bottom:20px; right:20px; z-index:60; background:var(--teal); color:#0c0a08; width:56px; height:56px; border-radius:50%;
+    display:none; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 8px 24px rgba(0,0,0,.4);}
+  @media (max-width:640px){.fab-call{display:flex;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="14" stroke="#3a9a83" stroke-width="1.4"/><path d="M15 22V13" stroke="#3a9a83" stroke-width="1.4" stroke-linecap="round"/><path d="M15 13C15 13 9 13 9 8C9 8 15 8 15 13Z" fill="#3a9a83"/><path d="M15 13C15 13 21 13 21 8C21 8 15 8 15 13Z" fill="#3a9a83"/><path d="M15 16C15 16 10.5 16 10.5 11.5" stroke="#3a9a83" stroke-width="1.2" stroke-linecap="round"/><path d="M15 16C15 16 19.5 16 19.5 11.5" stroke="#3a9a83" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Family Garden
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Bosh sahifa</a></li>
+      <li><a href="#about">Biz haqimizda</a></li>
+      <li><a href="#menu">Menyu</a></li>
+      <li><a href="#gallery">Galereya</a></li>
+      <li><a href="#book">Bron qilish</a></li>
+      <li><a href="#contact">Aloqa</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="call-chip" href="tel:+998772005500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="txt">+998 77 200-55-00</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Menyuni ochish"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="ikat"></div>
+
+<section class="hero" id="home">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Chirchik, 8-mikrorayon</div>
+      <h1>Butun oila uchun<br><em>mazali</em> uchrashuv joyi</h1>
+      <p class="lead">Family Garden — milliy va yevropa taomlari, issiq muhit va katta dasturxon bilan mashhur restoran. Har bir kelgan mehmon — oilamiz a'zosi.</p>
+      <div class="btn-row">
+        <a href="#menu" class="btn btn-primary">Menyuni ko'rish</a>
+        <a href="#book" class="btn btn-ghost">Stol band qilish</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Bugun ochiqmiz</h3>
+      <div class="info-row">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+        <div><b>11:00 — 23:00</b><span>Har kuni, tanaffussiz</span></div>
+      </div>
+      <div class="info-row">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div><b>8-mikrorayon</b><span>Chirchik shahri</span></div>
+      </div>
+      <div class="info-row">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div><b>+998 77 200-55-00</b><span>Stol bron qilish uchun</span></div>
+      </div>
+      <div class="info-row">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+        <div><b>@familygarden_rest</b><span>Instagram'da kuzatib boring</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="sec-eyebrow">Biz haqimizda</div>
+      <h2>Oilaviy uslubdagi restoran</h2>
+      <p style="color:var(--ink-dim); font-size:16px; margin:0 0 20px;">Family Garden — Chirchikdagi issiq va samimiy muhitga ega restoran. Menyumizda milliy taomlar (shashlik, plov, lag'mon, sho'rvalar) yevropa va osiyo taomlari (steyklar, pastalar, sushi rollari) bilan uyg'unlashgan. Katta dasturxon, sifatli xizmat va butun oila uchun qulay atmosfera — bizning asosiy tamoyillarimiz.</p>
+      <div class="stat-row">
+        <div class="stat"><b>100+</b><span>menyudagi taomlar</span></div>
+        <div class="stat"><b>11–23</b><span>ish vaqti (soat)</span></div>
+        <div class="stat"><b>4</b><span>rolllar toifasi</span></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="95" stroke="#3a9a83" stroke-width="1"/>
+        <path d="M100 150V85" stroke="#3a9a83" stroke-width="2" stroke-linecap="round"/>
+        <path d="M100 85C100 85 65 85 65 50C65 50 100 50 100 85Z" fill="#3a9a83" opacity=".85"/>
+        <path d="M100 85C100 85 135 85 135 50C135 50 100 50 100 85Z" fill="#3a9a83" opacity=".85"/>
+        <path d="M100 105C100 105 72 105 72 75" stroke="#3a9a83" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M100 105C100 105 128 105 128 75" stroke="#3a9a83" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M100 125C100 125 78 125 78 100" stroke="#c99a4b" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M100 125C100 125 122 125 122 100" stroke="#c99a4b" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="ikat"></div>
+
+<section class="section" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">To'liq menyu</div>
+      <h2>Har bir toifani tanlang</h2>
+      <p>Narxlar so'mda ko'rsatilgan. Ba'zi taomlar porsiya / 0.5 kg / 1 kg bo'yicha narxlanadi.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="menuPanels"></div>
+  </div>
+</section>
+
+<div class="ikat"></div>
+
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Galereya</div>
+      <h2>Dasturxonimizdan lavhalar</h2>
+      <p>Taomlarning yangi, sifatli suratlarini yuborsangiz — shu joylarga to'g'ridan-to'g'ri qo'yamiz.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<div class="ikat"></div>
+
+<section class="section" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <div class="sec-eyebrow">Stol band qilish</div>
+      <h2 style="font-size:34px; margin:0 0 14px;">Bizga tashrif buyuring</h2>
+      <p style="color:var(--ink-dim); margin:0 0 28px;">Formani to'ldiring — administratorimiz tez orada siz bilan bog'lanadi. Shoshilinch bo'lsa, to'g'ridan-to'g'ri qo'ng'iroq qiling.</p>
+      <form id="bookForm">
+        <div class="field-row">
+          <div class="field"><label for="fname">Ismingiz</label><input id="fname" type="text" required placeholder="Ismingiz"></div>
+          <div class="field"><label for="fphone">Telefon raqam</label><input id="fphone" type="tel" required placeholder="+998 __ ___-__-__"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="fdate">Sana</label><input id="fdate" type="date" required></div>
+          <div class="field"><label for="ftime">Vaqt</label><input id="ftime" type="time" required></div>
+        </div>
+        <div class="field">
+          <label for="fguests">Mehmonlar soni</label>
+          <select id="fguests">
+            <option>1-2 kishi</option><option>3-5 kishi</option><option>6-10 kishi</option><option>10+ kishi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fnote">Qo'shimcha izoh (ixtiyoriy)</label>
+          <textarea id="fnote" rows="3" placeholder="Masalan: derazaga yaqin stol, tug'ilgan kun tadbiri..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Bron so'rovini yuborish</button>
+      </form>
+      <div class="success-msg" id="successMsg">✓ Rahmat! So'rovingiz qabul qilindi. Tez orada +998 77 200-55-00 raqamidan siz bilan bog'lanamiz.</div>
+    </div>
+    <div class="map-frame">
+      <iframe loading="lazy" src="https://www.google.com/maps?q=Chirchik+8-mikrorayon&output=embed" title="Family Garden manzili"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Family Garden</h4>
+        <p style="color:var(--ink-dim);">Oilaviy uslubdagi restoran — milliy va yevropa oshxonasi, Chirchik shahrida.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Aloqa</h4>
+        <a href="tel:+998772005500">+998 77 200-55-00</a>
+        <a href="https://instagram.com/familygarden_rest" target="_blank" rel="noopener">@familygarden_rest</a>
+        <a>8-mikrorayon, Chirchik</a>
+      </div>
+      <div class="foot-col">
+        <h4>Ish vaqti</h4>
+        <a>Har kuni: 11:00 – 23:00</a>
+        <a>Stol bron qilish: telefon orqali</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Family Garden. Barcha huquqlar himoyalangan.</span>
+      <span>Chirchik, O'zbekiston</span>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+998772005500" class="fab-call" aria-label="Qo'ng'iroq qilish">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c0a08" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<script>
+/* ---------- MENU DATA ---------- */
+const MENU = {
+  "Salatlar": [
+    ["Salat \"Family Garden\"","Mol go'shti, bodring, pomidor, bolgar qalampiri, no'xat, ziravorlar, moy","45 000"],
+    ["Shalun","Til, marinovanniy bodring, salat bargi, piyoz, ko'katlar, no'xat, moy","42 000"],
+    ["Vostochniy","Mol go'shti, bodring, pomidor, ko'kat, soya, moy, ziravorlar","45 000"],
+    ["Derevenskiy","Kartoshka, veshenka qo'ziqorin, go'sht, marinovanniy bodring, ko'kat, piyoz","44 000"],
+    ["Shprot klassika","An'anaviy shprot bilan bruschetta","30 000"],
+    ["Rukola","Rukola, pomidor, motsarella, yong'oq, limon","40 000"],
+    ["Pod ryumochku","Go'sht, marin. shampinyon, marin. bodring, qizil piyoz, ko'kat","44 000"],
+    ["Juliya","Marin. veshenka, makkajo'xori, tovuq ko'kragi, pomidor, ko'kat","40 000"],
+    ["Grecheskiy","Pomidor, bodring, bolgar qalampiri, feta, zaytun, aysberg, limon","57 000"],
+    ["Achi-chuk","Pomidor, bodring, piyoz, ko'kat","20 000"],
+    ["Chirokchi","Pomidor, bodring, piyoz, suzma, ko'kat","24 000"],
+    ["Bodriy","Marin. karnishon, marin. shampinyon, go'sht, bolgar qalampiri, ko'kat","45 000"],
+    ["Fruktoviy","Olma, kivi, banan, mandarin/apelsin, yogurt","32 000"],
+    ["Xrustyashiy baqlajon","Pomidor, qovurilgan baqlajon, ko'kat, sarimsoq, moy","44 000"],
+    ["Aziatskiy","Go'sht, pomidor, qizil piyoz, ko'kat, soya, ziravorlar","55 000"],
+    ["Sulguniya","Servelat, tuxum, pishloq, marin. bodring, aysberg, pomidor, mayonez","57 000"],
+    ["Jelanie (Xohish)","Tovuq ko'kragi, qaynatilgan kartoshka, jarenniy shampinyon, sabzi, ko'kat, mayonez, omlet","39 000"],
+    ["Sezar","Pomidor, suxarik, tovuq fileysi, pishloq, aysberg, sezar sousi","40 000"],
+    ["Viktoriya","Qaynatilgan go'sht, lavlagi, tuxum, marin. bodring, sabzi, pay, mayonez","40 000"],
+    ["Seledka pod shuboy","Seledka, kartoshka, sabzi, lavlagi, tuxum, mayonez","41 000"],
+    ["Bavarskiy","Kopchen kolbasa, kopchen go'sht, omlet, indeyka, marin. bodring, marin. shampinyon, mayonez","40 000"],
+    ["Damskiy kapriz","Kopchen kolbasa, pay, kopchen go'sht, indeyka, tuxum, salat bargi, mayonez","45 000"],
+    ["Oliv'e","Go'sht, sabzi, kartoshka, tuxum, tuzlangan bodring, no'xat, mayonez","42 000"],
+    ["Smak","Pomidor, suxarik, pishloq, sarimsoq, mayonez","40 000"],
+    ["Mujskoy kapriz","Kopchen kolbasa, kopchen go'sht, indeyka, qazi, bodring, pishloq, mayonez","44 000"],
+    ["Rafaello","Krab tayoqchalari, tuxum, bodring, makkajo'xori, mayonez, kokos qirindisi","40 000"],
+    ["Gnezdo kukushki","Tovuq fileysi, marin. bodring, tuxum, pay, bolgar qalampiri, mayonez","56 000"],
+    ["Oxotnichiy","Ovchi sosiskasi, salat bargi, no'xat, pomidor, marin. shampinyon, tuxum, mayonez","35 000"],
+    ["Leys","Tovuq fileysi, tuxum, qaynatilgan kartoshka, \"Lay's\" chipsi, mayonez","37 000"],
+    ["Oliv, maslin assorti","Yashil va qora zaytun aralashmasi","25 000"],
+    ["Seledka po russki","Sho'r seledka, piyoz halqalari","40 000"],
+    ["Suzma","An'anaviy suzma","10 000"],
+    ["Svejaya narezka","Yangi pomidor va bodring nairvasi, ko'kat","25 000"],
+    ["Solyonoe assorti","Tuzlangan sabzavotlar aralashmasi","55 000"]
+  ],
+  "Sho'rvalar": [
+    ["Shurva","Go'sht, kartoshka bilan an'anaviy sho'rva","40 000 / 55 000 (0.7l)"],
+    ["No'xat shurva","No'xat bilan go'shtli sho'rva","34 000"],
+    ["Lag'mon sho'rva (fricadelka)","Lag'mon, ko'k qiyma to'plarcha bilan","34 000 / 30 000 (0.7l)"],
+    ["Mastava","Sabzavotli, guruch-go'shtli sho'rva","40 000"],
+    ["Mador shurva","No'xat, dumba go'shti bilan sho'rva","45 000"],
+    ["Xash","An'anaviy Xash sho'rvasi","35 000"],
+    ["Norin","Qazi bilan","37 000"],
+    ["Norin (qazisiz)","Qazisiz variant","31 000"],
+    ["Chechevichniy krem-sup","Yasmiq, qaymoq, limon, suxarik","35 000"],
+    ["Gribnoy krem-sup","Qo'ziqorin, qaymoq, suxarik","40 000"],
+    ["Solyanka","Kopchen mol go'shti, kopchen kolbasa, sosiska, pomidor, qaymoq","35 000"],
+    ["Jareniy lag'mon","Qovurilgan lag'mon","50 000"],
+    ["Lag'mon (uyg'urcha)","Mol go'shti, sabzavotlar bilan uyg'urcha lag'mon","50 000"],
+    ["Mampar","An'anaviy mampar sho'rvasi","33 000"]
+  ],
+  "Ассорти / Zakuskalar": [
+    ["Fruktoviy assorti","Mavsumiy mevalar taxtasi","110 000"],
+    ["Sirniy assorti","Turli xil pishloqlar taxtasi","70 000"],
+    ["Sitrus assorti","Apelsin, mandarin, grapefrut","35 000"],
+    ["Limon narezka","Yangi kesilgan limon","10 000"],
+    ["Go'sht assorti · Katta","Press go'sht, tovuq qazi, archa go'sht, til, qazi","145 000"],
+    ["Go'sht assorti · O'rta","Press go'sht, indeyka, kopchen go'sht, kopchen kolbasa, qazi","100 000"],
+    ["Go'sht assorti · Kichik","Vetchina, kopchen go'sht, indeyka, kopchen kolbasa, qaynatilgan kolbasa","70 000"],
+    ["Ilik suyak","Pishirilgan ilik suyak, kartoshka bilan","65 000"],
+    ["Pivnoy set","Pivo uchun mos zakuskalar taxtasi","70 000"],
+    ["Jarenniy pelmen","Qovurilgan pelmenlar","40 000"],
+    ["Kesadili (qo'ziqorin)","Qo'ziqorin bilan kesadilya","40 000"],
+    ["Kesadili (tovuq/sabzavot)","Tovuq va sabzavot bilan kesadilya","50 000"],
+    ["Olot somsa","An'anaviy pishirilgan somsa","11 000"],
+    ["Fitchi","Go'shtli fitchi (pishirilgan pirog)","14 000"]
+  ],
+  "Issiq taomlar": [
+    ["Qozon kabob (qo'y go'shti)","Porsiya / 0.5 kg / 1 kg","77 000 / 130 000 / 250 000"],
+    ["Qozon kabob (mol go'shti)","Porsiya / 0.5 kg / 1 kg","77 000 / 130 000 / 250 000"],
+    ["Jiz (qo'y/mol go'shti)","Porsiya / 0.5 kg / 1 kg","77 000 / 125 000 / 240 000"],
+    ["Osh (Plov)","An'anaviy o'zbek oshi","50 000"],
+    ["Dulma","Uzum bargida go'shtli dulma","35 000"],
+    ["Vaguri","0.5 kg / 1 kg","125 000 / 245 000"],
+    ["Tandir go'sht","0.5 kg / 1 kg","135 000 / 260 000"],
+    ["Chuponcha","0.5 kg / 1 kg","125 000 / 245 000"],
+    ["Ayrim say","Lag'mon, mol go'shti, pomidor, bolgar qalampiri","50 000"],
+    ["G'usht say","Mol go'shti, pomidor, bolgar qalampiri","58 000"],
+    ["Tovuq say","Tovuq fileysi, pomidor, bolgar qalampiri, ko'kat","45 000"],
+    ["Gan fan","Mol go'shti, pomidor, bolgar qalampiri, guruch","50 000"],
+    ["Jiz (uyg'urcha)","Mol go'shti, soya, sarimsoq, sabzavot — 0.5/1 kg","100 000 / 190 000"],
+    ["Koggi jiz","Mol go'shti, soya, sarimsoq, guruch — 0.5/1 kg","90 000 / 180 000"],
+    ["Sokoro","Mol go'shti piyoz bilan — 0.5/1 kg","90 000 / 180 000"],
+    ["Rulet \"Garden\"","Mol go'shti, tovuq fileysi, svetofor, motsarella, garnir, salat","55 000"],
+    ["Qanotchalar","Porsiya / kg","40 000 / 90 000"],
+    ["Sersuv jo'ja","Butun qovurilgan jo'ja","80 000"],
+    ["Kentugi","Porsiya / kg","45 000 / 90 000"],
+    ["KFC uslubida","Porsiya / kg","45 000 / 90 000"],
+    ["Dungan qalampiri","Ziravorli tovuq taomi","58 000"],
+    ["Krylya baffalo","Achchiq sousli tovuq qanotlari","42 000"],
+    ["Til qaymoqli sousda","Mol tili, qaymoq, shampinyon, ziravor, garnir","55 000"],
+    ["Go'sht qo'ziqorin bilan","Mol go'shti, shampinyon, qaymoq, garnir","55 000"],
+    ["Go'sht fransuzcha","Qoqilgan mol go'shti, pomidor, motsarella, garnir","50 000"],
+    ["Frikase","Tovuq fileysi, shampinyon, qaymoq, garnir","50 000"],
+    ["Bifstroganov","Qaymoqli sousda go'sht, garnir","48 000"],
+    ["Medalyon (julien sousida)","Bon file, julien sousi, aralash salat","100 000"],
+    ["Demiglos","Bon file, demiglos sousi, qishloqcha kartoshka","140 000"],
+    ["Tovuq magre","Pishloq va sabzavot bilan pishirilgan tovuq ko'kragi","55 000"],
+    ["Medalyon ananas bilan","Bon file, ananas, aralash salat","105 000"],
+    ["Bifshteks","Kotlet, sabzavotli guruch, fri, tuxum","40 000"],
+    ["Alfredo","Fetuchini, tovuq fileysi, shampinyon, qaymoq, parmezan","42 000"],
+    ["Arrabiata","Penne, pishloq, sabzavot, qiyma","40 000"],
+    ["Bolonyeze","Spagetti, mol qiymasi, tomat sousi, parmezan","40 000"],
+    ["Klassik steyk (500 gr)","Mol go'shti steyki","120 000"],
+    ["Tovuq steyk (250 gr)","Tovuq ko'kragi steyki","60 000"],
+    ["T-Bon steyk (400 gr)","Suyakli steyk","120 000"],
+    ["Ribay steyk (350 gr)","Marmar go'sht steyki","115 000"],
+    ["Xachapuri adjariyacha","Tuxum bilan qayiqcha xachapuri","60 000"],
+    ["Xachapuri go'shtli","Go'shtli xachapuri","80 000"],
+    ["Kartoshka uy usulida","Go'shtli qovurilgan kartoshka","55 000"],
+    ["Sonlar grilda","Grilda pishirilgan tovuq soni","49 000"],
+    ["Et sote","Sabzavotli qovurilgan go'sht, pishloq bilan","45 000"],
+    ["Kefte","Ko'mirda pishirilgan kotletlar, fri bilan","72 000"]
+  ],
+  "Garnirlar": [
+    ["Fri","Qovurilgan kartoshka","12 000"],
+    ["Guruch","Sabzavotli bug'langan guruch","12 000"],
+    ["Aydaho","Ziravorli qovurilgan kartoshka bo'laklari","12 000"]
+  ],
+  "Shashliklar": [
+    ["Qiyma shashlik","Mol qiymasidan","19 000"],
+    ["Bo'lak mol go'shti","","24 000"],
+    ["Bo'lak qo'y go'shti","","24 000"],
+    ["Tovuq shashlik","","16 000"],
+    ["Tovuq qanotchasi","","18 000"],
+    ["Qiyma tovuq","","16 000"],
+    ["Mol rulet","","25 000"],
+    ["Qiyma rulet","","20 000"],
+    ["Napoleon shashlik","","26 000"],
+    ["Jigar","","14 000"],
+    ["Qo'y qorasoni","","65 000"],
+    ["Pomidor shashlik","","10 000"],
+    ["Kartoshka shashlik","","10 000"],
+    ["Qo'ziqorin shashlik","","20 000"],
+    ["Sabzavot shashlik","","20 000"],
+    ["Kavkaz (qiyma)","","36 000"],
+    ["Kavkaz (mol go'shti)","","50 000"],
+    ["Kavkaz (qo'y go'shti)","","50 000"],
+    ["Kavkaz (tovuq)","","32 000"],
+    ["Shashlik assorti · 4 kishiga","Bo'lak mol 3ta, tovuq 2ta, jigar 2ta, qiyma mol 2ta, qiyma tovuq 1ta, fri, sabzavot","250 000"],
+    ["Shashlik assorti · 6 kishiga","Bo'lak mol 3ta, tovuq 5ta, jigar 2ta, qiyma mol 3ta, qiyma tovuq 1ta, rulet, fri, sabzavot","500 000"],
+    ["Shashlik assorti · 8 kishiga","Mol, qo'y, tovuq, jigar, qiyma turlari, qovurdoq, kolbaskalar, fri, pomidor, sabzavot","495 000"],
+    ["Garden assorti · 4 kishiga","Aralash go'shtli katta taxta","345 000"],
+    ["Garden assorti · 8 kishiga","Aralash go'shtli katta taxta","545 000"],
+    ["Garden assorti · 12 kishiga","Aralash go'shtli katta taxta","790 000"]
+  ],
+  "Klassik rolllar": [
+    ["Filadelfiya","Guruch, nori, ijirg'anoq pishloq, bodring, losos","87 000"],
+    ["Filadelfiya piyoz bilan","Guruch, nori, ijirg'anoq pishloq, yashil piyoz, losos","87 000"],
+    ["Filadelfiya lyuks","Nori, guruch, pishloq, losos, uchuvchi baliq ikrasi","110 000"],
+    ["Filadelfiya layt","Nori, guruch, pishloq, tomago, bodring, losos","75 000"],
+    ["Unagi layt","Nori, guruch, pishloq, tomago, bodring, ugor","75 000"],
+    ["Unagi Filadelfiya","Nori, guruch, pishloq, bodring, ugor, uchuvchi baliq ikrasi","95 000"],
+    ["Filadelfiya qisqichbaqa bilan","Nori, guruch, pishloq, ikra, qisqichbaqa","100 000"],
+    ["Ebi Layt","Nori, guruch, pishloq, bodring, tomago, qisqichbaqa","80 000"],
+    ["Filadelfiya Miks","Nori, guruch, pishloq, bodring, losos, ugor, ikra","95 000"],
+    ["Kanada","Nori, guruch, pishloq, bodring, losos, ugor, tomago","110 000"],
+    ["Kaliforniya klassika","Nori, guruch, bodring, surimi miks, ikra","75 000"],
+    ["Kaliforniya qisqichbaqa bilan","Nori, guruch, pishloq, bodring, yirik qisqichbaqa, ikra","85 000"]
+  ],
+  "Xasamaki": [
+    ["Ugor bilan","Nori, guruch, pishloq, ugor, bodring","45 000"],
+    ["Losos bilan","Nori, guruch, losos","40 000"],
+    ["Qisqichbaqa bilan","Nori, guruch, pishloq, qisqichbaqa","45 000"],
+    ["Bodring bilan","Nori, guruch, bodring, kunjut","30 000"],
+    ["Surimi maki","Nori, guruch, surimi miks","45 000"],
+    ["Yapon omleti bilan","Nori, guruch, pishloq, yapon omleti","25 000"],
+    ["Tovuq bilan","Nori, guruch, pishloq, tovuq, spaysi sousi","38 000"],
+    ["Chuka maki","Nori, guruch, pishloq, marin. suv o'ti, yong'oq sousi","35 000"]
+  ],
+  "Pishirilgan rolllar": [
+    ["Ugor bilan pishirilgan","Nori, guruch, pishloq, yapon omleti, tilapiya, yaki sousi, ugor","75 000"],
+    ["Tilapiya bilan pishirilgan","Nori, guruch, pishloq, yapon omleti, tilapiya, yaki sousi","70 000"],
+    ["Losos bilan pishirilgan","Nori, guruch, pishloq, yapon omleti, tilapiya, yaki sousi, losos","75 000"],
+    ["Qisqichbaqa bilan pishirilgan","Nori, guruch, pishloq, yapon omleti, tilapiya, yaki sousi, qisqichbaqa","78 000"],
+    ["Qisqichbaqa go'shti bilan pishirilgan","Nori, guruch, pishloq, yapon omleti, tilapiya, yaki sousi, qisqichbaqa go'shti","65 000"],
+    ["Miks pishirilgan","Nori, guruch, pishloq, yapon omleti, tilapiya, yaki sousi, tovuq, losos, qisqichbaqa","85 000"],
+    ["Tovuq bilan pishirilgan","Nori, guruch, pishloq, yapon omleti, tilapiya, yaki sousi, tovuq","65 000"]
+  ],
+  "Tempura rolllar": [
+    ["Sezar Tempur (10 dona)","Nori, guruch, pishloq, tovuq, yashil piyoz, chedar, aysberg, yong'oq sousi, kunjut","70 000"],
+    ["Issiq qisqichbaqa (10 dona)","Nori, guruch, batter'da qisqichbaqa, spaysi sousi, pishloq, tiryaki sousi","75 000"],
+    ["Spaysi Losos (6 dona)","Nori, guruch, losos, yapon omleti, tunets, chili sousi, praz piyoz, tiryaki sousi","80 000"],
+    ["In-Yan tempur (8 dona)","Guruch, nori, pishloq, ugor, losos, tiryaki sousi","80 000"],
+    ["Tortilya Sezar (8 dona)","Guruch, pishloq, tovuq, tortilya, pomidor, aysberg, sezar sousi, yaki sousi, tiryaki sousi","70 000"],
+    ["Miks tempura (8 dona)","Guruch, nori, pishloq, tovuq, surimi miks, tiryaki sousi","70 000"],
+    ["Bebi Maki (8 dona)","Nori, guruch, qisqichbaqa, surimi miks, losos, yashil piyoz, pishloq sousi, tiryaki sousi","80 000"],
+    ["Qisqichbaqa tempura (10 dona)","Nori, guruch, surimi miks, tiryaki sousi, yashil piyoz","70 000"]
+  ],
+  "Sushi-bar g'azak va suplari": [
+    ["Xrustyashiy qisqichbaqa (5 dona)","Aysberg, cherri pomidor, bodring, yong'oq sousi, tiryaki sousi","80 000"],
+    ["Xrustyashiy losos","Aysberg, cherri pomidor, bodring, yong'oq sousi, tiryaki sousi, losos","75 000"],
+    ["Tom-Yan (tovuq bilan)","An'anaviy achchiq-nordon Tayland sho'rvasi","70 000"],
+    ["Tom-Yan (dengiz mahsulotlari)","Dengiz mahsulotlari bilan Tom-Yan","80 000"],
+    ["Miso klassik","An'anaviy yapon miso sho'rvasi","50 000"],
+    ["Miso (dengiz mahsulotlari)","Dengiz mahsulotlari bilan miso sho'rva","60 000"],
+    ["Ramen sho'rva","An'anaviy yapon ramen sho'rvasi","40 000"],
+    ["Kim-chi sho'rva (achchiq)","Achchiq koreyscha sho'rva","45 000"],
+    ["Kuk-si","An'anaviy koreyscha sho'rva","40 000"],
+    ["Onigiri (losos bilan)","Guruch to'plarcha, losos to'ldirilgan","45 000"],
+    ["Onigiri (qisqichbaqa bilan)","Guruch to'plarcha, qisqichbaqa to'ldirilgan","45 000"],
+    ["Onigiri (tovuq bilan)","Guruch to'plarcha, tovuq to'ldirilgan","45 000"],
+    ["Gunkan qisqichbaqa bilan (2 dona)","Guruch, bodring, qisqichbaqa, spaysi sousi","45 000"],
+    ["Salmon Gunkan (2 dona)","Guruch, pishloq, losos, uchuvchi baliq ikrasi","55 000"]
+  ],
+  "Desertlar": [
+    ["Shokoladli tort (bo'lak)","Nozik shokoladli qatlamlar","narxi so'rovda"],
+    ["Medovik (bo'lak)","An'anaviy asalli tort","narxi so'rovda"],
+    ["Pistado tort (bo'lak)","Pista kremli tort","narxi so'rovda"],
+    ["Rezino tort (rulet)","Shokoladli rulet","narxi so'rovda"],
+    ["Muzqaymoqli desert","Turli qo'shimchalar bilan muzqaymoq kese","narxi so'rovda"]
+  ]
+};
+
+/* ---------- RENDER MENU ---------- */
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('menuPanels');
+const cats = Object.keys(MENU);
+
+cats.forEach((cat, i) => {
+  const tab = document.createElement('button');
+  tab.className = 'tab' + (i===0 ? ' active' : '');
+  tab.type = 'button';
+  tab.textContent = cat;
+  tab.dataset.cat = cat;
+  tab.addEventListener('click', () => selectCat(cat));
+  tabsEl.appendChild(tab);
+
+  const panel = document.createElement('div');
+  panel.className = 'menu-grid menu-panel' + (i===0 ? ' active' : '');
+  panel.dataset.panel = cat;
+  MENU[cat].forEach(([name, desc, price]) => {
+    const d = document.createElement('div');
+    d.className = 'dish';
+    d.innerHTML = `<div><p class="dish-name">${name}</p>${desc ? `<p class="dish-desc">${desc}</p>` : ''}</div>
+      <div class="dish-price">${price.split(' / ').length>1 ? price.split(' / ').join('<br>') : price}</div>`;
+    panel.appendChild(d);
+  });
+  panelsEl.appendChild(panel);
+});
+
+function selectCat(cat){
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === cat));
+}
+
+/* ---------- GALLERY (placeholder tiles, swap for real photos later) ---------- */
+const galleryItems = ["Shashlik assorti","Osh (Plov)","Filadelfiya rolli","Go'sht assorti","Xachapuri","Sezar salat","Steyk Ribay","Ilik suyak"];
+const gGrid = document.getElementById('galleryGrid');
+galleryItems.forEach(name => {
+  const t = document.createElement('div');
+  t.className = 'g-tile';
+  t.innerHTML = `<span>${name}</span>`;
+  gGrid.appendChild(t);
+});
+
+/* ---------- MOBILE NAV ---------- */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('open');
+  navLinks.classList.remove('open');
+}));
+
+/* ---------- BOOKING FORM ---------- */
+const bookForm = document.getElementById('bookForm');
+const successMsg = document.getElementById('successMsg');
+bookForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  successMsg.classList.add('show');
+  bookForm.reset();
+  successMsg.scrollIntoView({behavior:'smooth', block:'nearest'});
+});
+</script>
+</body>
+</html>
